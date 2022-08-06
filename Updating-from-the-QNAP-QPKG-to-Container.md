@@ -2,14 +2,15 @@ Welcome to the Guide for those wishing to move from the now end of life QPKGs I 
 The guide was developed on my TS-651 running firmware 5.0.0.2055 (2022/05/31)
 Note - please use the Container 0.2.1 or newer to ensure you can use the default GID for QNAP of 100.
 
-# WORK IN PROGRESS - DO NOT FOLLOW AT THIS TIME AS IT IS INCOMPLETE
-***
 
 
 # Preparing the QNAP NAS
 1. if the QPKG is currently installed remove it.. don't worry your recordings are safe
 2. install the qnap container station app from the app center
 3. Open the Container Station and let it create the `Container` Share
+4. Create a share for storing the configuration information for this DVR container. Create a new share, e.g. `DVRData` or `ContainerData` 
+
+***
 
 # Getting the necessary Information
 1. If you wish to have a unique user for the DVR - Create it now through the `Control Panel -> Privilege -> Users`
@@ -28,12 +29,10 @@ Note - please use the Container 0.2.1 or newer to ensure you can use the default
 
 4. Make sure the user you want to use has the `RW` entry checked.
 5. Once done hit Apply then Close
-6. Now to get the full path to the Record Path share, open the `Control Panel -> Privilege -> Shared Folders` and clicking `Edit Properties` you will see the Path identified.
+6. Now is a good time to also make sure your user has `Read/Write` or `RW` access to the Container data folder you created in Step 4 of `Preparing the QNAP NAS`
+7. Now SSH to the NAS and login as an admin user and execute `id <user>` where `<user>` is the user you wish to use for the DVR. The command should return a response similar to `uid=1000(dvr) gid=100(everyone) groups=100(everyone)` keep the uid and the gid number close - we will need them later.
 
-![Imgur](https://i.imgur.com/dC2b7tNl.png)
-
-7. On installing the container station you created should be a shared Folder called `ContainerData` (you may need to open the container station at least once to create it). You will need the Path to this share also. Also make sure that your user has Read/Write access to this share similar to step 2 above
-8. Now SSH to the NAS and login as an admin user and execute `id <user>` where `<user>` is the user you wish to use for the DVR. The command should return a response similar to `uid=1000(dvr) gid=100(everyone) groups=100(everyone)` keep the uid and the gid number close - we will need them later.
+***
 
 # Installing the Container
 1. Once ready with the info open `Container Station` and select `Create`
@@ -44,8 +43,42 @@ Note - please use the Container 0.2.1 or newer to ensure you can use the default
 
 ![Imgur](https://i.imgur.com/sFiLbgLl.png)
 
-6. Scroll down the dialog and you will 
+6. Scroll down the dialog and you will find the nicely hidden `Advanced Settings >>` menu - click on this
 
+![Imgur](https://i.imgur.com/skTM2fRl.png)
+
+7. Under `Environment` need to create 3 new variables by selecting Add (Dialog won't let you create 3 blanks, you have to do one by one)
+  - DVRUI_PORT: the port that the UI will be available on. If not sure - good tip is to pick something between 32000 and 65535
+  - PUID : the UID of the user you found above in Step 7 of `Getting the necessary Information`
+  - PGID : the GID of the user you found above in Step 7 of `Getting the necessary Information`
+
+![Imgur](https://i.imgur.com/o18cjJ1l.png)
+
+8. For `Network -> Network Mode` we need to select `Host`
+
+![Imgur](https://i.imgur.com/yd9XwkDl.png)
+
+9. And finally for `Shared Folders` we need to mount the folders we created
+  - first delete the 'NewVolume | Mount Point` mappings at the top for /dvrdata and /dvrrec by selecting the trashcan to the right. This is for creating disk images, which you don't need since we have created Shared Folders
+  - next we add 2 `Volume from host` to `Mount Point` mappings (again has to be done one by one). When you select the entry under volume from host a dialog will prompt you to select the folder.. Select your Record Path shared Folder and map that to the Mount Point `/dvrrec' and for the second select your container data shared folder from Step 4 of `Preparing the QNAP NAS` and map to `/dvrdata`
+10. select create
+
+***
+
+# Verifying it worked
+Wait a few minutes for everything to complete - the little blue icon on the task list should dissapear
+Now select the `Container` menu from the sidebar
+It should have your new dvr container and it should be running
+
+![Imgur](https://i.imgur.com/gC2op9el.png)
+
+if it's not running hit the `play` icon
+Select the `name` URL provided to open the monitor for the container.
+If you scroll up the log in the 'Console' you will see the version. Check with DockerHub/Github to make sure it's correct
+
+![Imgur](https://i.imgur.com/SACYQcUl.png)
+
+Scrolling through the log make sure you don't see any ERROR or WARN messages.
 
 
 
