@@ -15,7 +15,6 @@ Note - please use the Container 0.2.1 or newer to ensure you can use the default
 # Getting the necessary Information
 1. If you wish to have a unique user for the DVR - Create it now through the `Control Panel -> Privilege -> Users`
 
-![Imgur](https://i.imgur.com/4wEI6Abl.png)
 ![Imgur](https://i.imgur.com/ogccL5El.png)
 
 2. Add the user to share where your recordings are stored or to be stored via `Control Panel -> Privilege -> Shared Folders` and clicking `Edit Shared Folder Permissions` button over on the left
