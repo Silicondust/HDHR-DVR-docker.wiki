@@ -1,5 +1,6 @@
 Welcome to the Guide for those wishing to move from the now end of life QPKGs I used to create for the HDHomeRun DVR engine to the docker container on a QNAP System.
 The guide was developed on my TS-651 running firmware 5.0.0.2055 (2022/05/31)
+Note - please use the Container 0.2.1 or newer to ensure you can use the default GID for QNAP of 100.
 
 # WORK IN PROGRESS - DO NOT FOLLOW AT THIS TIME AS IT IS INCOMPLETE
 ***
