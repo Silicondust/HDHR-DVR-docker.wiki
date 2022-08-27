@@ -66,5 +66,11 @@ It is possible to install docker on an ARM based Synology NAS, but not officiall
     6.2 Add a second new volume and set the `File/Folder` to your `/ContainerData/DVRData` shared volume and `Mount path` should be `/dvrdata` indicating to the container where to store the temporary data for its internals.
 7. Click Save when done and the container should start
 
-
+---
+# Verifying the Installation
+You can verify the installation is working in 3 ways
+1. Open the container logs via the Docker UI on your Synology and verify you don't see any errors.
+2. Open the DVR Manager UI at the `DVRUI_PORT` of your NAS, e.g. 192.168.5.42:59080
+    You should be able to open the logs, and confirm the DVR engine is running on the status bar at the bottom
+3. Open the Record Engine interface at the 59090 port, e.g. 192.168.5.42:59090
 
