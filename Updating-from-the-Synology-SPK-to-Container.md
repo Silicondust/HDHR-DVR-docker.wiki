@@ -1,0 +1,44 @@
+Welcome to the Guide for those wishing to move from the now end of life SPKs I used to create for the HDHomeRun DVR engine to the docker container on a Synology System. I do believe Silicondust has something in the works - so I refer ONLY to my SPKs that I created before August 1st 2022.
+The guide was developed with lots of help from @AnalogueBill on the Silicondust [forums](https://forum.silicondust.com/forum/index.php) and @timodreynolds from the HDHRqpkg [Discord](https://discord.gg/0uzKaTiMjCwvanxM).
+
+Please Note - this has been confirmed working on DSM7 on x86 based Synology NASes. a DS718+ and a DS1520+
+It is possible to install docker on an ARM based Synology NAS, but not officially from Synology. However, should you install it, then the instructions below should still apply.
+
+---
+
+# Preparing the Synology NAS
+
+1. Stop any existing Record Engine
+
+To begin with we assume you have the SPK installed. You can now go in to the App Center and disable/stop the HDHomeRunDVR package. If you want to delay actual removing of the SPK until you have the container working - that is ok. It will not cause issues if you have to delete later. Just make sure not to allow both to be running at the same time.
+If you have previously used the Silicondust Installer you can simply reboot the NAS or use the command line by SSH to the NAS. The default folder that is used is `/volume1/HDHomeRun` but you may need to adjust. Also if you have done the autostart provided by Siliondust here [here](https://info.hdhomerun.com/info/dvr:nas:synology) please remove it.
+
+2. Install Docker
+
+With the Record Engine stopped you now need to install `Docker` from the App Center.
+It is possible to install docker on an ARM based Synology NAS, but not officially from Synology. However, should you install it, then the same instructions apply here on setting up this container.
+
+3. Create a shared folder for your docker data
+With docker installed I believe you will need to create a shared folder for storing any docker data. You can set this up as shared across all containers, or one specifically for this DVR container - it is your choice.
+Please follow the Synology instructions [here](https://kb.synology.com/en-ca/DSM/help/DSM/AdminCenter/file_share_create?version=7)
+For the rest of this guide I will assume a shared Folder called `ContainerData` that is shared and a subfolder in this share `DVRData` for storage of data specific to this container, i.e. `/ContainerData/DVRData`
+
+4. Create a shared folder for your recordings (optional)
+If you have installed the SPK or used the Silicondust Installer before, then likely you have a shared folder already created and can skip this step.
+If this is your first time installing the DVR engine, or a reset, etc.. then create another Shared Folder following the Synology instructions [here](https://kb.synology.com/en-ca/DSM/help/DSM/AdminCenter/file_share_create?version=7)
+For the rest of this guide I will assume a shared Folder called `HDHomeRunDVR` which is the same default as the SPK, but different from the Silicondust Installer default which is `HDHomeRun`
+
+4. Create a DVR user (recommended)
+You could simply use the DVR container as root, and it will work. However with permissions getting as complicated as they are on Synology I would recommend you create a new user specifically for this.
+Rather than repeat Synology's own [guide](https://kb.synology.com/en-br/DSM/help/DSM/AdminCenter/file_user_create?version=7) I'm going to simply refer you to go look that up and create a new user that you want.. 
+For rest of this guide I'm going to assume a username of `dvruser`
+With the user created - make sure they have permissions to both the `ContainerData` and `HDHomeRunDVR` shared folders (or whatever you have called them)
+
+5. Get the User UID and GID
+To correct the permissions for the container we will need the user ID (UID) and group ID (GID) of the DVR user you wish to use (and/or created in previous step)
+Please follow this [guide](https://mariushosting.com/synology-find-uid-userid-and-gid-groupid-in-5-seconds/) from [MariusHosting](https://mariushosting.com/) on how to get this information. FWIW Marius has a ton of really good tips on how to get more out of your Synology NAS.
+Keep note of the UID and GID you get from the output - we'll need this later.
+
+---
+
+
