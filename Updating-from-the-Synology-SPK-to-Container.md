@@ -37,8 +37,30 @@ With the user created - make sure they have permissions to both the `ContainerDa
 5. Get the User UID and GID
 To correct the permissions for the container we will need the user ID (UID) and group ID (GID) of the DVR user you wish to use (and/or created in previous step)
 Please follow this [guide](https://mariushosting.com/synology-find-uid-userid-and-gid-groupid-in-5-seconds/) from [MariusHosting](https://mariushosting.com/) on how to get this information. FWIW Marius has a ton of really good tips on how to get more out of your Synology NAS.
-Keep note of the UID and GID you get from the output - we'll need this later.
+Keep note of the `UID` and `GID` you get from the output - we'll need this later.
 
 ---
+
+# Installing the Container
+1. Open up the Docker app in your Synology DSM Desktop and select Create
+2. It will then ask you which image you want - so search for this container `demonrik/hdhrdvr-docker:latest` with `:latest` indicating you want releases with the latest tag applied to them
+3. Select the network mode to be `Host`.
+4. Configure the General Settings
+![Imgur](https://i.imgur.com/UwJcpXLl.png)
+4.1 Set a name for this container.. I recommend you use something simple like DVR or HDHomeRunDVR
+4.2 This container doesn't need elevated privileges, so you can leave 'Execute container using high privileges' blank (_unlike the screenshot_)
+4.3 Recommend to click on 'Enable auto-restart' so that the container
+5. Click on 'Advanced Settings' so we can add the correct environment parameters needed
+![Imgur](https://i.imgur.com/63mLa3Yl.png)
+5.1 Add a variable `DVRUI_PORT` which is needed for the web UI to the DVR Manager and set the value to `59080` or any other known free port in your NAS
+5.2 Add a variable `PUID` to indicate which user we will run under and set to the `UID` discovered in the setup phase.
+5.3 Add a variable `PGID` to indicate which group we will run under and set to the `GID` discovered in the setup phase.
+5.4 Click save to keep these variables/parameters.
+6. Back on the Settings, click on the `Volume Settings` Tab
+![Imgur](https://i.imgur.com/E85bdgwl.png)
+6.1 Add a new volume and set the `File/Folder` to your `HDHomeRunDVR` shared volume and `Mount path` should be `/dvrrec` indicating to the container where to store the recordings.
+6.2 Add a second new volume and set the `File/Folder` to your `/ContainerData/DVRData` shared volume and `Mount path` should be `/dvrdata` indicating to the container where to store the temporary data for its internals.
+7. Click Save when done and the container should start
+
 
 
