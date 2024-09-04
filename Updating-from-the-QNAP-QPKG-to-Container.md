@@ -37,30 +37,35 @@ Note - please use the Container 0.2.1 or newer to ensure you can use the default
 1. Once ready with the info open `Container Station` and select `Create`
 2. Search for `demonrik` to find the `demonrik/hdhrdvr-docker` container and select `install`
 3. Select `latest` for `Image version` - the default
-4. You'll have to click ok for a disclaimer
-5. On next dialog change the `Name` to something more meaningful for you, e.g. `MyDVR` - DO NOT select `Create` just yet
+4. Click on Next - You'll have to click ok for a disclaimer
 
-![Imgur](https://i.imgur.com/sFiLbgLl.png)
+![Imgur](https://i.imgur.com/BjGE9Til.png)
 
-6. Scroll down the dialog and you will find the nicely hidden `Advanced Settings >>` menu - click on this
+5. On next dialog change the `Name` to something more meaningful for you, e.g. `HDHomeRunDVR` - DO NOT select `Next` just yet
+6. Select the `Advanced Settings >>` menu
 
-![Imgur](https://i.imgur.com/skTM2fRl.png)
+![Imgur](https://i.imgur.com/je6lD9Kl.png)
 
-7. Under `Environment` need to create 3 new variables by selecting Add (Dialog won't let you create 3 blanks, you have to do one by one)
+7. Under `Environments` need to create 3 new variables by selecting Add (Dialog won't let you create 3 blanks, you have to do one by one)
   - DVRUI_PORT: the port that the UI will be available on. If not sure - good tip is to pick something between 32000 and 65535
   - PUID : the UID of the user you found above in Step 7 of `Getting the necessary Information`
   - PGID : the GID of the user you found above in Step 7 of `Getting the necessary Information`
 
-![Imgur](https://i.imgur.com/o18cjJ1l.png)
+![Imgur](https://i.imgur.com/Hv8vRRFl.png)
 
 8. For `Network -> Network Mode` we need to select `Host`
 
-![Imgur](https://i.imgur.com/yd9XwkDl.png)
+![Imgur](https://i.imgur.com/JZ3sgTzl.png)
 
-9. And finally for `Shared Folders` we need to mount the folders we created
-  - first delete the 'NewVolume | Mount Point` mappings at the top for /dvrdata and /dvrrec by selecting the trashcan to the right. This is for creating disk images, which you don't need since we have created Shared Folders
-  - next we add 2 `Volume from host` to `Mount Point` mappings (again has to be done one by one). When you select the entry under volume from host a dialog will prompt you to select the folder.. Select your Record Path shared Folder and map that to the Mount Point `/dvrrec' and for the second select your container data shared folder from Step 4 of `Preparing the QNAP NAS` and map to `/dvrdata`
-10. select create
+9. And finally for `Storage` we need to mount the folders we created
+![Imgur](https://i.imgur.com/Pgw95GYl.png)
+
+  - first delete the 'Volume | Optional` mappings for /dvrdata and /dvrrec by selecting the trashcan to the right. This is for creating disk images, which you don't need since we have created Shared Folders
+  - next we add 2 `Volume from host` to `Mount Point` mappings (again has to be done one by one). When you select the entry under volume from host a dialog will prompt you to select the folder.. Select your Record Path shared Folder and map that to the Mount Point `/dvrrec' and for the second select your container data shared folder from Step 4 of `Preparing the QNAP NAS` and map to `/dvrdata` SHould look similar to
+![Imgur](https://i.imgur.com/8eCk9Jwl.png)
+
+10. select Apply
+11. select Next
 
 ***
 
