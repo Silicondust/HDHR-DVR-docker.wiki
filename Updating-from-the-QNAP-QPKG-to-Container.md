@@ -1,3 +1,5 @@
+> This guide sets up the container on a QNAP NAS with Container Station - also if you never used the QPKG. For the options it uses see [[Configuration]], for what to do next see [[Using the DVR Manager]], and if something doesn't work see [[Troubleshooting]].
+
 Welcome to the Guide for those wishing to move from the now end of life QPKGs I used to create for the HDHomeRun DVR engine to the docker container on a QNAP System.
 The guide was developed on my TS-651 running firmware 5.0.0.2055 (2022/05/31)
 Note - please use the Container 0.2.1 or newer to ensure you can use the default GID for QNAP of 100.
@@ -35,7 +37,7 @@ Note - please use the Container 0.2.1 or newer to ensure you can use the default
 
 # Installing the Container
 1. Once ready with the info open `Container Station` and select `Create`
-2. Search for `demonrik` to find the `demonrik/hdhrdvr-docker` container and select `install`
+2. Use the image `ghcr.io/silicondust/hdhrdvr-docker` and select `install`. Older versions of this guide searched for `demonrik/hdhrdvr-docker` on Docker Hub - that image is being phased out, so please use the ghcr.io one (see [Moving from Docker Hub](Updating#moving-from-docker-hub)).
 3. Select `latest` for `Image version` - the default
 4. Click on Next - You'll have to click ok for a disclaimer
 

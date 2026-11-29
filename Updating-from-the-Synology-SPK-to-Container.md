@@ -1,3 +1,5 @@
+> This guide sets up the container on a Synology NAS with Container Manager - also if you never used the SPK. For the options it uses see [[Configuration]], for what to do next see [[Using the DVR Manager]], and if something doesn't work see [[Troubleshooting]].
+
 Welcome to the Guide for those wishing to move from the now end of life SPKs I used to create for the HDHomeRun DVR engine to the docker container on a Synology System. I do believe Silicondust has something in the works - so I refer ONLY to my SPKs that I created before August 1st 2022.
 The guide was developed with lots of help from @AnalogueBill on the Silicondust [forums](https://forum.silicondust.com/forum/index.php) and @timodreynolds from the HDHRqpkg [Discord](https://discord.gg/0uzKaTiMjCwvanxM).
 
@@ -72,7 +74,7 @@ It is possible to install docker on an ARM based Synology NAS, but not officiall
 
     6.1 Add a new volume and set the `File/Folder` to your `HDHomeRunDVR` shared volume and `Mount path` should be `/dvrrec` indicating to the container where to store the recordings.
 
-    6.2 Add a second new volume and set the `File/Folder` to your `/ContainerData/DVRData` shared volume and `Mount path` should be `/dvrdata` indicating to the container where to store the temporary data for its internals.
+    6.2 Add a second new volume and set the `File/Folder` to your `/ContainerData/DVRData` shared volume and `Mount path` should be `/dvrdata` indicating to the container where to keep its data - the record engine, its config and the UI settings. Keep this folder when you update the container.
 
 7. Click Save when done and the container should start
 
