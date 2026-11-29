@@ -16,7 +16,8 @@ The record engine in this container:
 Opened from a tuner on the Dashboard - its tab is titled with the tuner's Device ID:
 - **The tuner** - model, firmware, tuner count, signal source (Antenna or Cable), what it can tune (e.g. DVB-T2, DVB-C, ATSC), its channel maps and whether a channel scan is running.
 - **Its tuners** - a box for each, refreshed every few seconds: idle, or the channel it's on with its live signal strength, quality and symbol quality, the data rate and who it's streaming to.
-- **The channels** - logo, number, name, HD / radio / favourite, the video and audio codec, the multiplex, and the signal strength and quality as 10-segment bars (all 10 for 100%). The signal is from the tuner's last channel scan, or live - and marked so - while a tuner is on the channel. Channels the last scan didn't find are greyed out.
+- **The channels** - logo, number, name, HD / radio / favourite, what's on now, the video and audio codec, the multiplex, and the signal strength and quality as 10-segment bars (all 10 for 100%). The signal is from the tuner's last channel scan, or live - and marked so - while a tuner is on the channel. Channels the last scan didn't find are greyed out.
+- **On now** - from the guide, for the channels that have guide data: the programme on now with its times and how far through it is, and what's next. **New** marks a first airing, and **Rule** a programme one of your recording rules records. Hover for the synopsis and genre. It's a snapshot from when the page was opened - Reload for a new one.
 
 ## Recordings
 A Latest recordings row (the last 48 hours, or the latest 10), then a card for each recorded series, by category. Filter by record engine.
