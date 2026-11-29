@@ -22,4 +22,4 @@ The [README](https://github.com/Silicondust/HDHR-DVR-docker#readme) has the quic
 - [[Troubleshooting]] - common problems, and what to send when asking for help
 
 ## Source
-The source is at https://github.com/Silicondust/HDHR-DVR-docker - originally written by Rik Dunphy, and now maintained by SiliconDust. Report issues and send pull requests there.
+The source is at https://github.com/Silicondust/HDHR-DVR-docker - originally written by [demonrik](https://github.com/demonrik), and now maintained by SiliconDust. Report issues and send pull requests there.
