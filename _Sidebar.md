@@ -7,6 +7,7 @@
 - [Moving from Docker Hub](Updating#moving-from-docker-hub)
 
 **Using it**
+- [[User Guide]]
 - [[Using the DVR Manager]]
 - [[Settings]]
 

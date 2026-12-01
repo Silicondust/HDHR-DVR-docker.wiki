@@ -1,4 +1,4 @@
-The DVR Manager is the container's web UI, at `http://<host>:<DVRUI_PORT>`. The menu across the top has the pages; the buttons on the right are Reload (fetch the page again), Diagnostics (the bug) and [[Settings]] (the cog).
+The DVR Manager is the container's web UI, at `http://<host>:<DVRUI_PORT>`. This page describes each page. For step-by-step how-tos with screenshots, see the [[User Guide]]. The menu across the top has the pages; the buttons on the right are Reload (fetch the page again), Diagnostics (the bug) and [[Settings]] (the cog).
 
 With `DVRUI_ENABLE=minimal` only the Dashboard, Diagnostics and Settings are there (see [[Configuration]]).
 

@@ -12,6 +12,7 @@ The [README](https://github.com/Silicondust/HDHR-DVR-docker#readme) has the quic
 - [Moving from Docker Hub](Updating#moving-from-docker-hub) - the image is now `ghcr.io/silicondust/hdhrdvr-docker`
 
 ## Using it
+- [[User Guide]] - how to do the everyday things, step by step with screenshots: recording a series, sorting out conflicts, managing recordings, getting help
 - [[Using the DVR Manager]] - the Dashboard, Tuner, Recordings, Rules, Upcoming and Diagnostics pages
 - [[Settings]] - discovery, recording rule defaults, the Upcoming page and the server cache
 
