@@ -5,7 +5,7 @@ The cog button at the right of the menu opens the Settings page, in both the ful
 | **Discovery** | | See [[Device Discovery]] |
 | mDNS discovery | On | Look up `hdhomerun.local` with multicast DNS (IPv4, and IPv6 when IPv6 discovery is on) |
 | IPv6 discovery | On | Discover devices over IPv6 when the container has IPv6 |
-| Cloud discovery | On | Ask the SiliconDust cloud for devices local discovery did not reach |
+| Cloud discovery | On | Ask the SiliconDust cloud for devices local discovery did not reach - over IPv4 and IPv6, as a device is only listed for the address it registered from |
 | **Recording Rule Defaults** | | What the New Rule dialog starts with - each can be changed there for each rule |
 | Record | All episodes | What a new rule records - All episodes, Current season or New episodes only (first aired on or after the day the rule is added, so reruns of older episodes are skipped) |
 | Insert Priority | Lowest | Where a new rule goes in the priority order - Lowest (bottom) or Highest (top, under one-time recordings). When rules want the same tuner at the same time, the higher one records |

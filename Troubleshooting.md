@@ -11,7 +11,7 @@ Start here. The Diagnostics page (the bug button in the DVR Manager) has a secti
 
 ## Tuners aren't found, or the apps don't see the record engine
 - The container must be on the host network (`--network host`, or `network_mode: host` in Compose) - see [[Device Discovery]].
-- Docker Desktop on Windows and macOS can't reach the LAN, so only cloud discovery finds tuners there, and the apps may not find the engine.
+- Docker Desktop on Windows and macOS can't reach the LAN, so only cloud discovery finds tuners there, and the apps may not find the engine. Cloud discovery asks over IPv4 and IPv6. If it finds nothing, check the discovery log for what each one found, or whether it failed. The tuners and the container's host must reach the internet from the same public address.
 - Diagnostics → Discovery shows what each discovery step found. If only the cloud finds a tuner, the local network isn't reaching the container.
 
 ## The record engine doesn't start (exit status 126 / Permission denied)

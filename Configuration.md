@@ -37,4 +37,4 @@ On a NAS the user needs read and write access to both folders - see the [[Synolo
 | 65001 (UDP) | HDHomeRun discovery |
 
 ## What's in the image
-Alpine Linux 3.24, with NGINX and PHP 8.5 (FPM) for the DVR Manager, and supervisord running the record engine and the web server. The record engine isn't in the image - it's downloaded from SiliconDust when the container starts (see [[Updating]]).
+Alpine Linux 3.25, with NGINX and PHP 8.5 (FPM) for the DVR Manager, and supervisord running the record engine and the web server. The record engine isn't in the image - it's downloaded from SiliconDust when the container starts (see [[Updating]]).

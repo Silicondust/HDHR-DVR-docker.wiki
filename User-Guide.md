@@ -55,7 +55,7 @@ With `DVRUI_ENABLE=minimal` only the Dashboard, Diagnostics and Settings are the
 If a tuner is missing:
 
 - **The container must use the host network** (`--network host`, or `network_mode: host` in Compose). Tuners are found by broadcasts and multicasts on your local network, and those only reach a container that shares the host's network. See [[Device Discovery]].
-- **On Docker Desktop (Windows and macOS)**, only cloud discovery can find tuners. Docker Desktop runs containers inside a small virtual machine of its own, so even with host networking the container is on that machine's network, not your LAN. The discovery broadcasts never leave it. Cloud discovery asks the SiliconDust servers which devices are on your network instead. That works as long as your tuners and the container's host reach the internet from the same public address. The HDHomeRun apps may still not find this record engine, for the same reason. Docker on a Linux host or NAS doesn't have this problem.
+- **On Docker Desktop (Windows and macOS)**, only cloud discovery can find tuners. Docker Desktop runs containers inside a small virtual machine of its own, so even with host networking the container is on that machine's network, not your LAN. The discovery broadcasts never leave it. Cloud discovery asks the SiliconDust servers which devices are on your network instead. That works as long as your tuners and the container's host reach the internet from the same public address. A device is listed only under the address it registered from, which can be an IPv4 or an IPv6 one, so the DVR Manager asks over both. The HDHomeRun apps may still not find this record engine, for the same reason. Docker on a Linux host or NAS doesn't have this problem.
 - **Diagnostics → Discovery** shows what each discovery method found. See [[Troubleshooting]].
 
 ## Choose where recordings are saved
@@ -261,7 +261,7 @@ The values are shown as they are, including your device IDs and addresses. Check
 
 ## Use it on a phone or tablet
 
-Open the same address in the phone's or tablet's browser. The DVR Manager shows the whole page, scaled to fit the screen's width. Zoom in to read the detail, or turn the device sideways. The pages and dialogs scroll inside themselves, so the buttons at the bottom stay in reach.
+Open the same address in the phone's or tablet's browser. The DVR Manager shows the whole page, scaled to fit the screen's width. Zoom in to read the detail, or turn the device sideways. The pages and dialogs scroll inside themselves, so the buttons at the bottom stay in reach. Each page scrolls to its end even while the browser's address bar shows, and dialogs fit the part of the screen you can see, with Close always on screen.
 
 ![The Rules page on a phone](images/user-guide/phone-rules.png)
 

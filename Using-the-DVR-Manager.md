@@ -16,7 +16,23 @@ The record engine in this container:
 Opened from a tuner on the Dashboard - its tab is titled with the tuner's Device ID:
 - **The tuner** - model, firmware, tuner count, signal source (Antenna or Cable), what it can tune (e.g. DVB-T2, DVB-C, ATSC), its channel maps and whether a channel scan is running.
 - **Its tuners** - a box for each, refreshed every few seconds: idle, or the channel it's on with its live signal strength, quality and symbol quality, the data rate and who it's streaming to.
-- **The channels** - logo, number, name, HD / radio / favourite, what's on now, the video and audio codec, the multiplex, and the signal strength and quality as 10-segment bars (all 10 for 100%). The signal is from the tuner's last channel scan, or live - and marked so - while a tuner is on the channel. Channels the last scan didn't find are greyed out.
+- **The channels** - every channel the tuner has, with:
+    - its logo, number, name, and HD / radio / favourite;
+    - badges: **4K**, **Broadband** (an ATSC 3.0 channel delivered over the internet) and **DRM**;
+    - what's on now;
+    - the codecs, named MPEG-2, H.264/AVC, HEVC, AC-3, AAC or AC-4, with the full name on hover;
+    - the multiplex: the frequency and standard (e.g. 506 MHz DVB-T2), with the modulation, program, TSID, ONID and PLPs on hover. Online channels show Internet.
+    - the signal strength and quality as 10-segment bars (all 10 for 100%). The signal is from the tuner's last channel scan, or live, and marked so, while a tuner is on the channel.
+
+    The **Status** column says one of:
+    - Found
+    - Not found in the last scan
+    - Live on Tuner N
+    - Online channel, or Demo (online)
+    - Hidden
+    - Not subscribed
+
+    Channels that aren't available are greyed out: ones the last scan didn't find, ones hidden in the tuner's lineup, and ones the tuner isn't subscribed to. The summary above the list counts the channels, TV (HD and 4K), radio, online, favourites, not found, with guide data, hidden and not subscribed. DVB-C tuners also show the Network ID.
 - **On now** - from the guide, for the channels that have guide data: the programme on now with its times and how far through it is, and what's next. **New** marks a first airing, and **Rule** a programme one of your recording rules records. Hover for the synopsis and genre. It's a snapshot from when the page was opened - Reload for a new one.
 
 ## Recordings

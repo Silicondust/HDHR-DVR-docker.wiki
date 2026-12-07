@@ -35,3 +35,13 @@ With Docker Compose, change the `image:` line to `ghcr.io/silicondust/hdhrdvr-do
 On a NAS, create the container again from the new image with the same settings - see the [[Synology|Updating from the Synology SPK to Container]] and [[QNAP|Updating from the QNAP QPKG to Container]] guides.
 
 The image is published for amd64, arm64 and arm/v7 (32-bit, e.g. older Raspberry Pi), tagged with the version and `latest`.
+
+## Test builds
+To try the next release before it's out, use `ghcr.io/silicondust/hdhrdvr-docker:test`. It's only on ghcr.io, not Docker Hub.
+- It's rebuilt as changes are made, so it can have bugs. Each build is also tagged with the next version and `-rc`, e.g. `3.9.0-rc`.
+- Its release notes, shown the first time it's opened, list the changes since the last release.
+- Once a release is out, `test` is that release, until the next test build. So a container on `test` moves on to each release too.
+
+To go back, change the image to `latest` (or a version) and recreate the container. The config, settings and recordings are kept.
+
+If something isn't right in a test build, please report it in [Issues](https://github.com/Silicondust/HDHR-DVR-docker/issues).
